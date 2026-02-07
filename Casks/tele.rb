@@ -9,8 +9,7 @@ cask "tele" do
 
   app "Tele.app"
 
-  caveats <<~EOS
-    Tele is unsigned. On first launch:
-      Right-click the app → Open → Open
-  EOS
+  postflight do
+    system_command "/usr/bin/xattr", args: ["-cr", "#{appdir}/Tele.app"]
+  end
 end
